@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fitness.mapper.MemberMapper">
+    <select id="selectAll" resultType="Member">
+        select * from fitness_member
+    </select>
+    <select id="selectById" resultType="Member">
+        select * from fitness_member where id = #{id}
+    </select>
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO fitness_member(name,phone,age,card_type,expire_time)
+        VALUES(#{name},#{phone},#{age},#{cardType},#{expireTime})
+    </insert>
+    <update id="update">
+        UPDATE fitness_member
+        SET name=#{name},phone=#{phone},age=#{age},card_type=#{cardType},expire_time=#{expireTime}
+        WHERE id=#{id}
+    </update>
+    <delete id="deleteById">
+        DELETE FROM fitness_member WHERE id=#{id}
+    </delete>
+</mapper>
